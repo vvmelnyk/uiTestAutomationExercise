@@ -1,32 +1,73 @@
 # Automation Exercise UI Tests
 
-Java 17+, Maven, Selenium WebDriver, TestNG and Chrome. Page Objects use Page Factory and inherit from AbstractPage; shared header, catalog sidebar and cart modal are components.
+Automated UI tests for [Automation Exercise](https://automationexercise.com/) using Java, Maven, Selenium WebDriver and TestNG.
 
-## Scenarios
+The framework follows the Page Object Model with Page Factory. Page Objects inherit from `AbstractPage`, while the header, catalog sidebar and cart modal are implemented as reusable components.
 
-- Login and logout with a registered test account, including absence of login error and logged-in header after logout.
-- Search for Blue Top, check search results, add to cart, verify the confirmation and exactly one item in the cart.
-- Navigate to Women > Dress, verify the category heading and visible products.
-- Navigate separately to Polo, verify the brand heading and visible products.
+## Prerequisites
+
+- Java 17 or higher
+- Apache Maven
+- Google Chrome
+- A registered test account on Automation Exercise
+
+## Test Scenarios
+
+1. **Login and Logout** — verify successful authentication, absence of login errors and successful logout.
+2. **Product Search and Add to Cart** — search for Blue Top, verify search results, add the product to the cart and verify its name and quantity.
+3. **Category Navigation** — navigate to Women > Dress and verify the category heading and available products.
+4. **Brand Navigation** — navigate to Polo and verify the brand heading and available products.
 
 Each scenario starts with a fresh browser session. No purchase or account deletion is performed.
 
-## Run
+## Test Account Configuration
 
-Configure the registered test account in environment variables AE_EMAIL, AE_PASSWORD and AE_USERNAME or copy local-test.properties.example to local-test.properties and fill in the values. The local file is ignored by Git.
+Copy `local-test.properties.example` to `local-test.properties` and provide your registered test account credentials.
 
-```powershell
-mvn test
+Alternatively, configure the following environment variables:
+
+- `AE_EMAIL`
+- `AE_PASSWORD`
+- `AE_USERNAME`
+
+The local configuration file is excluded from version control.
+
+## Running Tests
+
+Run all four main test scenarios:
+
+```bash
+mvn clean test
 ```
 
-Optional headless run: `mvn test "-Dheadless=true"`.
+Run tests in headless mode:
 
-The scenario tests use explicit waits with the implicit timeout set to zero. To demonstrate implicit waiting separately without mixing the two approaches, run the standalone experiment (not included in the default four scenario tests):
+```bash
+mvn test "-Dheadless=true"
+```
 
-```powershell
+Run an individual test class:
+
+```bash
+mvn test "-Dtest=ProductSearchTest"
+```
+
+## Wait Strategies
+
+The main test scenarios use explicit waits with the implicit timeout set to zero.
+
+To demonstrate implicit waiting separately without mixing the two approaches, run:
+
+```bash
 mvn test "-Dtest=ImplicitWaitExperiment"
 ```
 
-Test reports are generated in target/surefire-reports.
+This experiment is not included in the default four scenario tests.
 
-Chrome test sessions block third-party advertising requests so interstitial ads do not interrupt the application scenarios.
+## Test Reports
+
+Test reports are generated in `target/surefire-reports/`.
+
+## Browser Configuration
+
+Chrome test sessions block third-party advertising requests to prevent interstitial ads from interrupting the test scenarios.
